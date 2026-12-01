@@ -1,0 +1,60 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/domain",
+    "crates/excel_engine",
+    "crates/formula_engine",
+    "crates/schema_engine",
+    "crates/import_engine",
+    "crates/transform_engine",
+    "crates/storage",
+    "crates/export_engine",
+    "crates/app_gui",
+    "crates/desktop_app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+authors = ["Excel Engine Contributors"]
+repository = "https://example.invalid"
+
+[workspace.dependencies]
+#---
+domain            = { path = "crates/domain" }
+excel_engine      = { path = "crates/excel_engine" }
+formula_engine    = { path = "crates/formula_engine" }
+schema_engine     = { path = "crates/schema_engine" }
+import_engine     = { path = "crates/import_engine" }
+transform_engine  = { path = "crates/transform_engine" }
+storage           = { path = "crates/storage" }
+export_engine     = { path = "crates/export_engine" }
+app_gui           = { path = "crates/app_gui" }
+desktop_app       = { path = "crates/desktop_app" }
+
+#---
+calamine         =  { version = "0.38", features = ["chrono"] }
+rust_xlsxwriter  = "0.104"
+sqlx             = { version = "0.9", default-features = false, features = ["runtime-tokio", "sqlite", "uuid", "chrono", "rust_decimal", "macros"] }
+iced = { version = "0.13", default-features = false, features = ["wgpu", "tokio", "advanced"] }
+tokio            = { version = "1", features = ["full"] }
+serde            = { version = "1", features = ["derive"] }
+thiserror        = "2"
+uuid             = { version = "1", features = ["v7", "serde"] }
+rust_decimal     = { version = "1", features = ["serde"] }
+chrono           = { version = "0.4", features = ["serde"] }
+async-trait      = "0.1"
+blake3           = "1"
+serde_json = "1.0"
+rfd = "0.15"
+
+
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

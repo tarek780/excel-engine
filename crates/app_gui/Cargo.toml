@@ -1,0 +1,25 @@
+[package]
+name = "app_gui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+domain.workspace = true
+excel_engine.workspace = true
+schema_engine.workspace = true
+transform_engine.workspace = true
+export_engine.workspace = true
+storage.workspace = true
+iced.workspace = true
+tokio.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+chrono.workspace = true
+rfd.workspace = true

@@ -1,0 +1,20 @@
+[package]
+name = "schema_engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+domain.workspace = true
+excel_engine.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+rust_xlsxwriter.workspace = true
+tempfile = "3"
+tokio = { workspace = true, features = ["macros", "rt"] }
+uuid.workspace = true

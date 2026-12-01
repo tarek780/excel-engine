@@ -1,0 +1,28 @@
+[package]
+name = "desktop_app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "excel-engine"
+path = "src/main.rs"
+
+[dependencies]
+domain.workspace = true
+app_gui.workspace = true
+excel_engine.workspace = true
+formula_engine.workspace = true
+schema_engine.workspace = true
+import_engine.workspace = true
+transform_engine.workspace = true
+storage.workspace = true
+export_engine.workspace = true
+tokio.workspace = true
+async-trait.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
+chrono.workspace = true
